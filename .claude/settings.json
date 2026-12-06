@@ -1,0 +1,668 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1",
+    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "excludedCommands": [
+      "node .scripts/run-checks.mjs *",
+      "node .scripts/browser.mjs *",
+      "node .scripts/release.mjs *",
+      "gh repo view*",
+      "gh repo list*",
+      "gh pr view*",
+      "gh pr list*",
+      "gh pr diff*",
+      "gh pr checks*",
+      "gh run list*",
+      "gh run view*",
+      "gh run watch*",
+      "gh workflow list*",
+      "gh workflow view*",
+      "gh issue view*",
+      "gh issue list*",
+      "gh release list*",
+      "gh release view*",
+      "gh release verify*"
+    ],
+    "network": {
+      "allowedDomains": ["*"],
+      "allowLocalBinding": true
+    },
+    "filesystem": {
+      "denyWrite": [".scripts", ".codex", ".agents/skills", ".agents/tool-versions.json", ".temp/playwright-cli"]
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(node .scripts/run-checks.mjs)",
+      "Bash(node .scripts/run-checks.mjs *)",
+      "Bash(gh repo view*)",
+      "Bash(gh repo list*)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr list*)",
+      "Bash(gh pr diff*)",
+      "Bash(gh pr checks*)",
+      "Bash(gh run list*)",
+      "Bash(gh run view*)",
+      "Bash(gh run watch*)",
+      "Bash(gh workflow list*)",
+      "Bash(gh workflow view*)",
+      "Bash(gh issue view*)",
+      "Bash(gh issue list*)",
+      "Bash(gh release list*)",
+      "Bash(gh release view*)",
+      "Bash(gh release verify*)",
+      "PowerShell(node .scripts/run-checks.mjs)",
+      "PowerShell(node .scripts/run-checks.mjs *)",
+      "PowerShell(gh repo view*)",
+      "PowerShell(gh repo list*)",
+      "PowerShell(gh pr view*)",
+      "PowerShell(gh pr list*)",
+      "PowerShell(gh pr diff*)",
+      "PowerShell(gh pr checks*)",
+      "PowerShell(gh run list*)",
+      "PowerShell(gh run view*)",
+      "PowerShell(gh run watch*)",
+      "PowerShell(gh workflow list*)",
+      "PowerShell(gh workflow view*)",
+      "PowerShell(gh issue view*)",
+      "PowerShell(gh issue list*)",
+      "PowerShell(gh release list*)",
+      "PowerShell(gh release view*)",
+      "PowerShell(gh release verify*)"
+    ],
+    "deny": [
+      "Bash(sudo *)",
+      "Bash(su *)",
+      "Bash(dd *)",
+      "Bash(mkfs*)",
+      "Bash(diskutil erase*)",
+      "Bash(shutdown *)",
+      "Bash(reboot*)",
+      "Bash(launchctl *)",
+      "Bash(chmod -R *)",
+      "Bash(chown -R *)",
+      "PowerShell(sudo *)",
+      "PowerShell(su *)",
+      "PowerShell(dd *)",
+      "PowerShell(mkfs*)",
+      "PowerShell(diskutil erase*)",
+      "PowerShell(shutdown *)",
+      "PowerShell(reboot*)",
+      "PowerShell(launchctl *)",
+      "PowerShell(chmod -R *)",
+      "PowerShell(chown -R *)"
+    ],
+    "ask": [
+      "Bash(git*push*--force*)",
+      "Bash(git*push* -f*)",
+      "Bash(git*push*--de*)",
+      "Bash(git*push* -d*)",
+      "Bash(git*push* +*)",
+      "Bash(git*push*--m*)",
+      "Bash(git*push*--pru*)",
+      "Bash(git* -c *push*)",
+      "Bash(git*--config-env*push*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh pr close*)",
+      "Bash(gh release -*)",
+      "Bash(gh release create*)",
+      "Bash(gh release new*)",
+      "Bash(gh release delete*)",
+      "Bash(gh release edit*)",
+      "Bash(gh release upload*)",
+      "Bash(gh release download*)",
+      "Bash(gh repo create*)",
+      "Bash(gh repo delete*)",
+      "Bash(gh repo edit*)",
+      "Bash(gh repo rename*)",
+      "Bash(gh repo archive*)",
+      "Bash(gh repo unarchive*)",
+      "Bash(gh repo fork*)",
+      "Bash(gh repo sync*)",
+      "Bash(gh repo deploy-key*)",
+      "Bash(gh repo autolink*)",
+      "Bash(gh issue delete*)",
+      "Bash(gh issue transfer*)",
+      "Bash(gh run delete*)",
+      "Bash(gh cache delete*)",
+      "Bash(gh label delete*)",
+      "Bash(gh gist delete*)",
+      "Bash(gh variable delete*)",
+      "Bash(gh * --web*)",
+      "Bash(gh repo view* -w*)",
+      "Bash(gh pr view* -w*)",
+      "Bash(gh pr view* -cw*)",
+      "Bash(gh pr list* -w*)",
+      "Bash(gh pr list* -dw*)",
+      "Bash(gh pr diff* -w*)",
+      "Bash(gh pr checks* -w*)",
+      "Bash(gh run view* -w*)",
+      "Bash(gh run view* -vw*)",
+      "Bash(gh workflow view* -w*)",
+      "Bash(gh workflow view* -yw*)",
+      "Bash(gh issue view* -w*)",
+      "Bash(gh issue view* -cw*)",
+      "Bash(gh issue list* -w*)",
+      "Bash(gh release view* -w*)",
+      "Bash(gh workflow run*)",
+      "Bash(gh secret *)",
+      "Bash(gh api *)",
+      "Bash(gh -*)",
+      "Bash(gh pr -*)",
+      "Bash(gh issue -*)",
+      "Bash(gh run -*)",
+      "Bash(gh cache -*)",
+      "Bash(gh label -*)",
+      "Bash(gh workflow -*)",
+      "Bash(gh variable -*)",
+      "Bash(gh repo -*)",
+      "Bash(gh gist -*)",
+      "Bash(gh project -*)",
+      "Bash(gh codespace -*)",
+      "Bash(gh cs -*)",
+      "Bash(gh ssh-key -*)",
+      "Bash(gh gpg-key -*)",
+      "Bash(gh alias -*)",
+      "Bash(gh variable remove*)",
+      "Bash(gh variable set*)",
+      "Bash(gh repo new*)",
+      "Bash(gh label clone*)",
+      "Bash(gh project delete*)",
+      "Bash(gh codespace delete*)",
+      "Bash(gh cs delete*)",
+      "Bash(gh ssh-key delete*)",
+      "Bash(gh gpg-key delete*)",
+      "Bash(gh auth *)",
+      "Bash(gh ext* install*)",
+      "Bash(gh ext* exec*)",
+      "Bash(gh ext* upgrade*)",
+      "Bash(gh ext* remove*)",
+      "Bash(gh ext* uninstall*)",
+      "Bash(gh alias set*)",
+      "Bash(gh alias import*)",
+      "Bash(gh skill* install*)",
+      "Bash(gh skill* add*)",
+      "Bash(gh skill* update*)",
+      "Bash(gh skill* publish*)",
+      "Bash(gh copilot*)",
+      "Bash(gh config *)",
+      "Bash(gh project item-delete*)",
+      "Bash(gh project field-delete*)",
+      "Bash(gh project close*)",
+      "Bash(gh project unlink*)",
+      "Bash(gh codespace ssh*)",
+      "Bash(gh codespace cp*)",
+      "Bash(gh cs ssh*)",
+      "Bash(gh cs cp*)",
+      "Bash(npm publish*)",
+      "Bash(npm * publish*)",
+      "Bash(node .scripts/release.mjs*)",
+      "PowerShell(git*push*--force*)",
+      "PowerShell(git*push* -f*)",
+      "PowerShell(git*push*--de*)",
+      "PowerShell(git*push* -d*)",
+      "PowerShell(git*push* +*)",
+      "PowerShell(git*push*--m*)",
+      "PowerShell(git*push*--pru*)",
+      "PowerShell(git* -c *push*)",
+      "PowerShell(git*--config-env*push*)",
+      "PowerShell(gh pr merge*)",
+      "PowerShell(gh pr close*)",
+      "PowerShell(gh release -*)",
+      "PowerShell(gh release create*)",
+      "PowerShell(gh release new*)",
+      "PowerShell(gh release delete*)",
+      "PowerShell(gh release edit*)",
+      "PowerShell(gh release upload*)",
+      "PowerShell(gh release download*)",
+      "PowerShell(gh repo create*)",
+      "PowerShell(gh repo delete*)",
+      "PowerShell(gh repo edit*)",
+      "PowerShell(gh repo rename*)",
+      "PowerShell(gh repo archive*)",
+      "PowerShell(gh repo unarchive*)",
+      "PowerShell(gh repo fork*)",
+      "PowerShell(gh repo sync*)",
+      "PowerShell(gh repo deploy-key*)",
+      "PowerShell(gh repo autolink*)",
+      "PowerShell(gh issue delete*)",
+      "PowerShell(gh issue transfer*)",
+      "PowerShell(gh run delete*)",
+      "PowerShell(gh cache delete*)",
+      "PowerShell(gh label delete*)",
+      "PowerShell(gh gist delete*)",
+      "PowerShell(gh variable delete*)",
+      "PowerShell(gh * --web*)",
+      "PowerShell(gh repo view* -w*)",
+      "PowerShell(gh pr view* -w*)",
+      "PowerShell(gh pr view* -cw*)",
+      "PowerShell(gh pr list* -w*)",
+      "PowerShell(gh pr list* -dw*)",
+      "PowerShell(gh pr diff* -w*)",
+      "PowerShell(gh pr checks* -w*)",
+      "PowerShell(gh run view* -w*)",
+      "PowerShell(gh run view* -vw*)",
+      "PowerShell(gh workflow view* -w*)",
+      "PowerShell(gh workflow view* -yw*)",
+      "PowerShell(gh issue view* -w*)",
+      "PowerShell(gh issue view* -cw*)",
+      "PowerShell(gh issue list* -w*)",
+      "PowerShell(gh release view* -w*)",
+      "PowerShell(gh workflow run*)",
+      "PowerShell(gh secret *)",
+      "PowerShell(gh api *)",
+      "PowerShell(gh -*)",
+      "PowerShell(gh pr -*)",
+      "PowerShell(gh issue -*)",
+      "PowerShell(gh run -*)",
+      "PowerShell(gh cache -*)",
+      "PowerShell(gh label -*)",
+      "PowerShell(gh workflow -*)",
+      "PowerShell(gh variable -*)",
+      "PowerShell(gh repo -*)",
+      "PowerShell(gh gist -*)",
+      "PowerShell(gh project -*)",
+      "PowerShell(gh codespace -*)",
+      "PowerShell(gh cs -*)",
+      "PowerShell(gh ssh-key -*)",
+      "PowerShell(gh gpg-key -*)",
+      "PowerShell(gh alias -*)",
+      "PowerShell(gh variable remove*)",
+      "PowerShell(gh variable set*)",
+      "PowerShell(gh repo new*)",
+      "PowerShell(gh label clone*)",
+      "PowerShell(gh project delete*)",
+      "PowerShell(gh codespace delete*)",
+      "PowerShell(gh cs delete*)",
+      "PowerShell(gh ssh-key delete*)",
+      "PowerShell(gh gpg-key delete*)",
+      "PowerShell(gh auth *)",
+      "PowerShell(gh ext* install*)",
+      "PowerShell(gh ext* exec*)",
+      "PowerShell(gh ext* upgrade*)",
+      "PowerShell(gh ext* remove*)",
+      "PowerShell(gh ext* uninstall*)",
+      "PowerShell(gh alias set*)",
+      "PowerShell(gh alias import*)",
+      "PowerShell(gh skill* install*)",
+      "PowerShell(gh skill* add*)",
+      "PowerShell(gh skill* update*)",
+      "PowerShell(gh skill* publish*)",
+      "PowerShell(gh copilot*)",
+      "PowerShell(gh config *)",
+      "PowerShell(gh project item-delete*)",
+      "PowerShell(gh project field-delete*)",
+      "PowerShell(gh project close*)",
+      "PowerShell(gh project unlink*)",
+      "PowerShell(gh codespace ssh*)",
+      "PowerShell(gh codespace cp*)",
+      "PowerShell(gh cs ssh*)",
+      "PowerShell(gh cs cp*)",
+      "PowerShell(npm publish*)",
+      "PowerShell(npm * publish*)",
+      "PowerShell(node .scripts/release.mjs*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-bulk-staging.mjs",
+              "--hook"
+            ],
+            "statusMessage": "Checking explicit Git staging"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-destructive-push.mjs",
+              "--hook"
+            ],
+            "statusMessage": "Checking destructive Git pushes"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-release-ci.mjs",
+              "--hook"
+            ],
+            "statusMessage": "Checking the CI of a release"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-write-scope.mjs"
+            ],
+            "statusMessage": "Checking shell writes to temporary folders"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-protected-paths.mjs"
+            ],
+            "statusMessage": "Checking shell writes to protected paths"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-exempt-command.mjs"
+            ],
+            "statusMessage": "Checking calls that would confine an exempt command"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-nul-redirect.mjs"
+            ],
+            "statusMessage": "Checking redirections to the NUL file"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-write-scope.mjs"
+            ],
+            "statusMessage": "Checking where the file write lands"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-empty-dirs.mjs"
+            ],
+            "statusMessage": "Removing empty directories"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-doc-links.mjs"
+            ],
+            "statusMessage": "Checking documentation links"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-instructions.mjs"
+            ],
+            "statusMessage": "Checking instruction routing and format"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-symlinks.mjs"
+            ],
+            "statusMessage": "Checking tracked symbolic links"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/update-stack-doc.mjs",
+              "--hook"
+            ],
+            "statusMessage": "Syncing .docs/stack.md"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-file-length.mjs",
+              "--hook",
+              "--turn-start"
+            ],
+            "statusMessage": "Starting file-length tracking"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/remind-instructions.mjs"
+            ],
+            "statusMessage": "Reminding instruction routing"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-bugs.mjs"
+            ],
+            "statusMessage": "Checking bug register"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-changes.mjs"
+            ],
+            "statusMessage": "Checking change register"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-template-seal.mjs"
+            ],
+            "statusMessage": "Checking sealed template files"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-plan-stop.mjs",
+              "--turn-start"
+            ],
+            "statusMessage": "Starting plan-execution tracking"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-file-length.mjs",
+              "--hook"
+            ],
+            "statusMessage": "Checking edited file lengths"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-security.mjs"
+            ],
+            "statusMessage": "Checking security patterns"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-markdown.mjs",
+              "--hook"
+            ],
+            "statusMessage": "Checking Markdown structure"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/update-stack-doc.mjs",
+              "--hook"
+            ],
+            "statusMessage": "Syncing .docs/stack.md"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-protected-paths.mjs",
+              "--after"
+            ],
+            "statusMessage": "Checking protected paths after the command"
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-plan-stop.mjs",
+              "--question"
+            ],
+            "statusMessage": "Recording the answer to a plan question"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-protected-paths.mjs",
+              "--after"
+            ],
+            "statusMessage": "Checking protected paths after a failed command"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-file-length.mjs",
+              "--hook"
+            ],
+            "statusMessage": "Checking file lengths before finishing"
+          },
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-plan-stop.mjs"
+            ],
+            "statusMessage": "Checking the plan execution before finishing"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-plan-stop.mjs",
+              "--agent-start"
+            ],
+            "statusMessage": "Starting subagent plan-execution tracking"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.scripts/check-plan-stop.mjs"
+            ],
+            "statusMessage": "Checking the subagent's plan execution before finishing"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true
+  },
+  "model": "fable",
+  "effortLevel": "medium",
+  "outputStyle": "Concise",
+  "viewMode": "focus",
+  "verbose": false,
+  "tui": "fullscreen",
+  "statusLine": {
+    "type": "command",
+    "command": "node \"${CLAUDE_PROJECT_DIR}/.scripts/status-line.mjs\"",
+    "refreshInterval": 60
+  },
+  "idleCompaction": true
+}
