@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; padding: 16px;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Trebuchet MS", sans-serif;
+  background: linear-gradient(135deg, #8ec5fc, #e0c3fc);
+  color: #2b2d42; display: flex; justify-content: center; align-items: flex-start;
+}
+.card {
+  background: #fff; width: 100%; max-width: 680px; margin-top: 12px;
+  border-radius: 24px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+h1 { font-size: 1.7rem; text-align: center; margin: 0 0 8px; }
+.center { text-align: center; }
+.badge {
+  display: inline-block; background: #ffd166; border-radius: 999px;
+  padding: 4px 14px; font-weight: bold; font-size: .95rem;
+}
+.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bar { height: 14px; background: #e9ecef; border-radius: 999px; margin: 12px 0 18px; overflow: hidden; }
+.bar div { height: 100%; background: #06d6a0; border-radius: 999px; transition: width .3s; }
+.q { font-size: 1.35rem; font-weight: bold; margin: 0 0 12px; }
+.big {
+  font-size: 1.5rem; background: #e7f5ff; border-radius: 14px;
+  padding: 14px; text-align: center; margin-bottom: 14px;
+}
+button { font-family: inherit; cursor: pointer; }
+.opt {
+  display: block; width: 100%; text-align: left; font-size: 1.2rem;
+  padding: 14px 16px; margin: 10px 0; border: 3px solid #cfd8dc;
+  border-radius: 16px; background: #fff; color: inherit; transition: transform .1s;
+}
+.opt:hover:not(:disabled) { border-color: #4dabf7; transform: scale(1.01); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.row .opt { width: auto; margin: 0; text-align: center; }
+.slot {
+  min-height: 68px; border: 3px dashed #adb5bd; border-radius: 16px;
+  padding: 8px; margin-bottom: 14px; align-items: center;
+}
+.good { background: #d3f9d8 !important; border-color: #2f9e44 !important; }
+.bad { background: #ffe3e3 !important; border-color: #e03131 !important; }
+.fb { font-size: 1.25rem; font-weight: bold; min-height: 34px; margin: 14px 0 6px; text-align: center; }
+.main {
+  display: block; margin: 12px auto 0; font-size: 1.3rem; font-weight: bold;
+  padding: 14px 34px; border: 0; border-radius: 999px; background: #4263eb; color: #fff;
+}
+.say { border: 0; background: #e7f5ff; border-radius: 50%; width: 44px; height: 44px; font-size: 1.3rem; }
+.grade { font-size: 5rem; font-weight: bold; margin: 6px 0; }
+.stars { font-size: 2.4rem; }
+ul { font-size: 1.05rem; line-height: 1.5; padding-left: 22px; }
+.hide { display: none; }
