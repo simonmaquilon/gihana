@@ -1,14 +1,6 @@
 const app = document.getElementById('app');
-let i, ok, miss;
+let sub = SUBJECTS[0], round, i, ok, miss; // current subject and round state
 
-const shuffle = arr => {
-  const a = arr.slice();
-  for (let k = a.length - 1; k > 0; k--) {
-    const j = Math.floor(Math.random() * (k + 1));
-    [a[k], a[j]] = [a[j], a[k]];
-  }
-  return a;
-};
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -19,47 +11,35 @@ function say(text) {
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.replace(/[^\p{L}\p{N}\s.,¿?¡!…]/gu, ''));
-  u.lang = 'es-MX'; u.rate = 0.9;
+  u.lang = sub.speech; u.rate = 0.9;
   speechSynthesis.speak(u);
 }
 
-function home() {
-  app.innerHTML = '';
-  app.append(
-    el('h1', '', '🌟 ¡A practicar! 🌟'),
-    el('p', 'center', 'La oración y los medios de comunicación'),
-    el('p', 'center', `Son ${Q.length} preguntas. Al contestar verás si acertaste, y al final tendrás tu nota del 1 al 5.`)
-  );
-  const b = el('button', 'main', '¡Empezar! 🚀');
-  b.onclick = () => { i = 0; ok = 0; miss = []; show(); };
-  app.append(b);
-}
-
 function show() {
-  const q = Q[i];
+  const q = round[i];
   app.innerHTML = '';
   const top = el('div', 'top');
-  top.append(el('span', 'badge', q.s), el('span', '', `Pregunta ${i + 1} de ${Q.length}`));
+  top.append(el('span', 'badge', q.s), el('span', '', sub.ui.counter(i + 1, round.length)));
   const bar = el('div', 'bar'), fill = el('div');
-  fill.style.width = (i / Q.length * 100) + '%';
+  fill.style.width = (i / round.length * 100) + '%';
   bar.append(fill);
 
   const qp = el('p', 'q', q.q + ' ');
   const sb = el('button', 'say', '🔊');
-  sb.title = 'Escuchar la pregunta';
-  sb.onclick = () => say(q.q + ' ' + (q.big || (q.w ? '' : q.t === 'tap' ? q.o.join(' ') : '')));
+  sb.title = sub.ui.listen;
+  sb.onclick = () => say(q.say || q.q + ' ' + (q.big || (q.w ? '' : q.t === 'tap' ? q.o.join(' ') : '')));
   qp.append(sb);
   app.append(top, bar, qp);
   if (q.big) app.append(el('div', 'big', q.big));
 
   const body = el('div'), fb = el('div', 'fb'), next = el('button', 'main hide');
-  next.textContent = i + 1 < Q.length ? 'Siguiente ➡️' : 'Ver mi nota 🏆';
-  next.onclick = () => { i++; i < Q.length ? show() : end(); };
+  next.textContent = i + 1 < round.length ? sub.ui.next : sub.ui.seeGrade;
+  next.onclick = () => { i++; i < round.length ? show() : end(); };
   app.append(body, fb, next);
 
   const done = (good, right) => {
-    if (good) { ok++; fb.textContent = '✅ ¡Muy bien!'; fb.style.color = '#2f9e44'; }
-    else { miss.push({ q: q.q + (q.big ? ' «' + q.big + '»' : ''), right }); fb.textContent = '❌ Era: ' + right; fb.style.color = '#e03131'; }
+    if (good) { ok++; fb.textContent = sub.ui.right; fb.style.color = '#2f9e44'; }
+    else { miss.push({ q: q.q + (q.big ? ' «' + q.big + '»' : ''), right }); fb.textContent = sub.ui.wrong + right; fb.style.color = '#e03131'; }
     next.classList.remove('hide');
     next.focus();
   };
@@ -83,9 +63,10 @@ function show() {
 }
 
 function order(q, body, done) {
-  const target = q.w.join(' ');
+  const sep = q.j ?? ' '; // joiner of the pieces: words are spaced, letters are not
+  const target = q.w.join(sep);
   let bank;
-  do { bank = shuffle(q.w.map((w, k) => k)); } while (bank.map(k => q.w[k]).join(' ') === target);
+  do { bank = shuffle(q.w.map((w, k) => k)); } while (bank.map(k => q.w[k]).join(sep) === target);
   let placed = [], locked = false;
   const slot = el('div', 'row slot'), pool = el('div', 'row');
   body.append(slot, pool);
@@ -107,7 +88,7 @@ function order(q, body, done) {
   const check = () => {
     if (bank.length) return;
     locked = true;
-    const good = placed.map(k => q.w[k]).join(' ') === target;
+    const good = placed.map(k => q.w[k]).join(sep) === target;
     draw();
     slot.classList.add(good ? 'good' : 'bad');
     done(good, target);
@@ -116,22 +97,18 @@ function order(q, body, done) {
 }
 
 function end() {
-  const nota = 1 + 4 * ok / Q.length;
-  const msg = nota >= 4.5 ? '¡Excelente! Eres una campeona 🏆'
-    : nota >= 4 ? '¡Muy buen trabajo! 🎉'
-    : nota >= 3 ? '¡Bien! Puedes mejorar un poquito más 💪'
-    : 'Vamos a repasar y a intentarlo otra vez 📚';
+  const grade = 1 + 4 * ok / round.length, u = sub.ui;
   app.innerHTML = '';
-  const n = el('div', 'grade center', nota.toFixed(1));
-  n.style.color = nota >= 4 ? '#2f9e44' : nota >= 3 ? '#f08c00' : '#e03131';
+  const n = el('div', 'grade center', grade.toFixed(1));
+  n.style.color = grade >= 4 ? '#2f9e44' : grade >= 3 ? '#f08c00' : '#e03131';
   app.append(
-    el('h1', '', 'Tu nota es'), n,
-    el('div', 'stars center', '⭐'.repeat(Math.round(nota)) + '☆'.repeat(5 - Math.round(nota))),
-    el('p', 'q center', msg),
-    el('p', 'center', `Respuestas correctas: ${ok} de ${Q.length}`)
+    el('h1', '', u.gradeIs), n,
+    el('div', 'stars center', '⭐'.repeat(Math.round(grade)) + '☆'.repeat(5 - Math.round(grade))),
+    el('p', 'q center', u.msgs[grade >= 4.5 ? 0 : grade >= 4 ? 1 : grade >= 3 ? 2 : 3]),
+    el('p', 'center', u.correct(ok, round.length))
   );
   if (miss.length) {
-    app.append(el('p', 'q', 'Para repasar:'));
+    app.append(el('p', 'q', u.review));
     const ul = el('ul');
     miss.forEach(m => {
       const li = el('li', '', m.q + ' → ');
@@ -140,9 +117,7 @@ function end() {
     });
     app.append(ul);
   }
-  const b = el('button', 'main', 'Intentar de nuevo 🔄');
+  const b = el('button', 'main', u.retry);
   b.onclick = home;
   app.append(b);
 }
-
-home();
