@@ -30,7 +30,7 @@ function show() {
   sb.onclick = () => say(q.say || q.q + ' ' + (q.big || (q.w ? '' : q.t === 'tap' ? q.o.join(' ') : '')));
   qp.append(sb);
   app.append(top, bar, qp);
-  if (q.big) app.append(el('div', 'big', q.big));
+  if (q.big) app.append(el('div', q.pic ? 'big pic' : 'big', q.big));
 
   const body = el('div'), fb = el('div', 'fb'), next = el('button', 'main hide');
   next.textContent = i + 1 < round.length ? sub.ui.next : sub.ui.seeGrade;

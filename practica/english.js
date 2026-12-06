@@ -25,7 +25,7 @@ const buildRoundEn = (() => {
     return { s: '🔎 Hidden word', q: 'Read every other letter, starting with the first. Which word is hidden?', big: letters.join(' '), o };
   };
   const spell = word =>
-    ({ s: '✏️ Spelling', t: 'order', q: 'Listen and tap the letters to spell the word.', big: EMOJI[word], w: word.split(''), j: '', say: word });
+    ({ s: '✏️ Spelling', t: 'order', q: 'Listen and tap the letters to spell the word.', big: EMOJI[word], pic: true, w: word.split(''), j: '', say: word });
 
   return () => shuffle([
     ...pick(FAMILIES.flat(), 4).map(rhyme),
