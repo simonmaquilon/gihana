@@ -7,9 +7,20 @@ const el = (tag, cls, text) => {
   if (text != null) e.textContent = text;
   return e;
 };
+// Text read aloud for a question; the audio generator (.scripts/audio-texts.mjs) lists the fixed ones.
+const spoken = q => q.say || q.q + ' ' + (q.big || (q.w ? '' : q.t === 'tap' ? q.o.join(' ') : ''));
+let voice; // audio file playing now, if any
 function say(text) {
+  if (voice) voice.pause();
+  voice = null;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const file = AUDIO[text.trim()]; // pregenerated audio of this exact text, if any (audio-index.js)
+  if (!file) return speak(text);
+  const a = voice = new Audio(file);
+  a.play().catch(() => { if (voice === a) speak(text); }); // a missing or broken file falls back to the browser voice
+}
+function speak(text) {
   if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text.replace(/[^\p{L}\p{N}\s.,¿?¡!…]/gu, ''));
   u.lang = sub.speech; u.rate = 0.9;
   speechSynthesis.speak(u);
@@ -27,7 +38,7 @@ function show() {
   const qp = el('p', 'q', q.q + ' ');
   const sb = el('button', 'say', '🔊');
   sb.title = sub.ui.listen;
-  sb.onclick = () => say(q.say || q.q + ' ' + (q.big || (q.w ? '' : q.t === 'tap' ? q.o.join(' ') : '')));
+  sb.onclick = () => say(spoken(q));
   qp.append(sb);
   app.append(top, bar, qp);
   if (q.big) app.append(el('div', q.pic ? 'big pic' : 'big', q.big));

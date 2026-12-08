@@ -29,3 +29,6 @@ $RECYCLE.BIN/
 **/.claude/.cc-writes/
 .claude/worktrees/
 
+
+# Pregenerated audio, kept on the local machine only
+practica/audio/

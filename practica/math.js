@@ -19,9 +19,11 @@ const buildRoundMath = (() => {
   const object = ([thing, k]) => ({ s: S17, q: `¿Qué figura parece ${thing}?`, o: names(k) });
   const solid = () => ({ s: S17, q: '¿En cuál cuerpo se ve un círculo?', o: [one(['Cono', 'Cilindro']), 'Pirámide', 'Prisma'] });
   const classify = ([item, k]) => ({ s: S18, q: '¿Cómo se estudia esto?', big: item, o: METHODS, a: k, fixed: true, row: true });
+  const surveyQ = ([what, ask], rest) =>
+    ({ s: S18, q: `Quieres saber ${what}. ¿Qué les preguntas?`, o: [ask, ...rest.slice(0, 2).map(x => x[1])] });
   const survey = () => {
-    const [[what, ask], ...rest] = shuffle(MATH.surveys);
-    return { s: S18, q: `Quieres saber ${what}. ¿Qué les preguntas?`, o: [ask, ...rest.slice(0, 2).map(x => x[1])] };
+    const [first, ...rest] = shuffle(MATH.surveys);
+    return surveyQ(first, rest);
   };
 
   // Table question of the given kind: 'most', 'least', 'total', 'freq' or 'diff'. Frequencies are all different.
@@ -46,7 +48,7 @@ const buildRoundMath = (() => {
     };
   };
 
-  return () => {
+  const build = () => {
     const [plain, tallyA, tallyB] = pick(MATH.tables, 3);
     const [kindA, kindB] = pick(['freq', 'most', 'total'], 2);
     const lesson17 = [
@@ -71,4 +73,15 @@ const buildRoundMath = (() => {
     ];
     return [...shuffle(lesson17), ...shuffle(lesson18), ...shuffle(lesson19)];
   };
+
+  // Every question whose spoken text has no random number and no table, for the audio generator
+  // (.scripts/audio-texts.mjs). Its options may vary; only the text is read.
+  build.fixed = () => [
+    ...MATH.concepts17.map(concept(S17)), ...MATH.concepts18.map(concept(S18)), ...MATH.concepts19.map(concept(S19)),
+    ...shapes.map((_, k) => drawing(k)), ...MATH.objects.map(object), solid(),
+    ...ITEMS.map(classify),
+    ...MATH.surveys.map(x => surveyQ(x, MATH.surveys.filter(y => y !== x))),
+    ...MATH_PROBLEMS.fixed(),
+  ];
+  return build;
 })();

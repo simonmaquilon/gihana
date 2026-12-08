@@ -10,6 +10,7 @@ TODO: the chosen stack, or `delegated:` with what was chosen and why. With exist
 
 - Runtime and supported versions: TODO
 - Version constraints and their reasons: TODO
+- `.scripts/generate-audio.mjs` has no dependencies: it needs a Node with native `fetch` and `AbortSignal.timeout` (18 or later), and `practica/` itself keeps running as classic scripts from `file://`.
 
 <!-- stack:generated runtime -->
 _None found in package.json engines, .nvmrc, or .node-version._
@@ -37,7 +38,9 @@ Runtimes, databases, platforms, and external services. The application's own ver
 
 | Component | Declared version | Resolved or deployed version | Source of truth | Support or EOL |
 | --- | --- | --- | --- | --- |
-| TODO | TODO | TODO | TODO | TODO |
+| Gemini speech API (Interactions endpoint, `v1beta`) | Model and voice: constants at the top of `.scripts/generate-audio.mjs` | None: only that local script calls it, to pregenerate audio files; the page never does | `.scripts/generate-audio.mjs` | Not verified: `v1beta` is Google's preview channel |
+
+The script reads the Gemini API key only from the `GEMINI_API_KEY` environment variable; it never writes, prints, or commits it, and the page never receives it. The generated audio lands in the `audio/math` folder of `practica/`, and its index in `practica/audio-index.js`.
 
 ## Dependencies
 

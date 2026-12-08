@@ -6,6 +6,12 @@ const MATH_PROBLEMS = (() => {
   const options = n => [n, ...pick([-3, -2, -1, 1, 2, 3].map(d => n + d).filter(v => v >= 1), 2 + rnd(2))];
   const numeric = (s, q, n) => ({ s, q, o: options(n) });
 
+  // Shape [name, sides] built with carrizos and bolitas, and the two questions asked about it.
+  const FRAMES = [['un triángulo', 3], ['un cuadrado', 4], ['un rectángulo', 4]];
+  const FRAME_ASKS = ['¿Cuántos carrizos uso?', '¿Cuántas bolitas uso?'];
+  const frame = ([shape, n], ask) =>
+    numeric(S17, `Armo ${shape} con carrizos (lados) y bolitas (vértices). ${ask}`, n);
+
   const p17 = [
     () => {
       const L = int(5, 12), C = int(2, L - 1);
@@ -23,11 +29,7 @@ const MATH_PROBLEMS = (() => {
       const m = int(2, 4), L = int(2, 5), C = int(1, L - 1);
       return numeric(S17, `Hay ${m} mesas rectangulares. Cada mesa tiene ${L} sillas en cada lado largo y ${C} en cada lado corto. ¿Cuántas sillas hay?`, m * (2 * L + 2 * C));
     },
-    () => {
-      const [shape, n] = pick([['un triángulo', 3], ['un cuadrado', 4], ['un rectángulo', 4]], 1)[0];
-      const ask = pick(['¿Cuántos carrizos uso?', '¿Cuántas bolitas uso?'], 1)[0];
-      return numeric(S17, `Armo ${shape} con carrizos (lados) y bolitas (vértices). ${ask}`, n);
-    },
+    () => frame(pick(FRAMES, 1)[0], pick(FRAME_ASKS, 1)[0]),
   ];
 
   const p18 = [
@@ -42,5 +44,8 @@ const MATH_PROBLEMS = (() => {
     },
   ];
 
-  return { options, numeric, p17, p18 };
+  // Every `frame` question: its text has no random number, so the audio generator can list it.
+  const fixed = () => FRAMES.flatMap(f => FRAME_ASKS.map(ask => frame(f, ask)));
+
+  return { options, numeric, p17, p18, fixed };
 })();
