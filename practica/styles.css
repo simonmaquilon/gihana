@@ -24,6 +24,12 @@ h1 { font-size: 1.7rem; text-align: center; margin: 0 0 8px; }
   padding: 14px; text-align: center; margin-bottom: 14px;
 }
 .pic { font-size: 4rem; line-height: 1.2; }
+.big svg { width: 140px; height: auto; }
+.shape { fill: #a5d8ff; stroke: #1c7ed6; stroke-width: 4; }
+.tbl { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 1.2rem; }
+.tbl th, .tbl td { border: 2px solid #cfd8dc; padding: 8px 12px; }
+.tbl th { text-align: left; background: #f1f3f5; }
+.tbl td { font-weight: bold; overflow-wrap: anywhere; }
 button { font-family: inherit; cursor: pointer; }
 .opt {
   display: block; width: 100%; text-align: left; font-size: 1.2rem;

@@ -29,4 +29,18 @@ const SUBJECTS = [
       review: 'To review:', retry: 'Try again 🔄',
     },
   },
+  {
+    name: 'Matemáticas', speech: 'es-MX', build: buildRoundMath,
+    docTitle: 'Práctica: Figuras planas y datos',
+    title: '🌟 ¡A practicar! 🌟',
+    sub: 'Figuras planas y datos',
+    intro: 'Cada vez habrá preguntas distintas. Al contestar verás si acertaste, y al final tendrás tu nota del 1 al 5.',
+    ui: {
+      start: '¡Empezar! 🚀', listen: 'Escuchar la pregunta', next: 'Siguiente ➡️', seeGrade: 'Ver mi nota 🏆',
+      counter: (n, t) => `Pregunta ${n} de ${t}`, right: '✅ ¡Muy bien!', wrong: '❌ Era: ',
+      gradeIs: 'Tu nota es', correct: (n, t) => `Respuestas correctas: ${n} de ${t}`,
+      msgs: ['¡Excelente! Eres una campeona 🏆', '¡Muy buen trabajo! 🎉', '¡Bien! Puedes mejorar un poquito más 💪', 'Vamos a repasar y a intentarlo otra vez 📚'],
+      review: 'Para repasar:', retry: 'Intentar de nuevo 🔄',
+    },
+  },
 ];

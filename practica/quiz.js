@@ -31,6 +31,8 @@ function show() {
   qp.append(sb);
   app.append(top, bar, qp);
   if (q.big) app.append(el('div', q.pic ? 'big pic' : 'big', q.big));
+  if (q.fig) app.append(drawFigure(q.fig));
+  if (q.table) app.append(drawTable(q.table));
 
   const body = el('div'), fb = el('div', 'fb'), next = el('button', 'main hide');
   next.textContent = i + 1 < round.length ? sub.ui.next : sub.ui.seeGrade;
