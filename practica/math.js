@@ -1,6 +1,7 @@
 // Builds one random Mathematics round of 20 questions (lessons 17 to 19) from MATH. Pure: no DOM access.
 // Question fields this subject adds to the common ones (both drawn by figures.js, shown above the options):
-//   fig:   'triangle' | 'rectangle' | 'square' | 'circle', a drawing of that shape.
+//   fig:   'triangle' | 'rectangle' | 'square' | 'circle', a drawing of that shape; science.js also uses
+//          'moon-new' | 'moon-waxing' | 'moon-full' | 'moon-waning', the Moon as in each phase (figures.js).
 //   table: [[label, value], ...], the rows of a table; value is a number or a string of tally marks.
 const buildRoundMath = (() => {
   const { S17, S18, S19, shapes } = MATH;

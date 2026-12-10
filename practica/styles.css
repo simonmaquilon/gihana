@@ -61,3 +61,6 @@ ul { font-size: 1.05rem; line-height: 1.5; padding-left: 22px; }
   border: 3px solid #cfd8dc; border-radius: 999px; background: #fff; color: inherit;
 }
 .lang[aria-pressed="true"] { background: #4263eb; border-color: #4263eb; color: #fff; font-weight: bold; }
+.moon-dark { fill: #343a40; }
+.moon-lit { fill: #ffe066; }
+.moon-edge { fill: none; stroke: #1c7ed6; stroke-width: 4; }

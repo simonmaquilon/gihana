@@ -43,4 +43,18 @@ const SUBJECTS = [
       review: 'Para repasar:', retry: 'Intentar de nuevo 🔄',
     },
   },
+  {
+    name: 'Ciencias', speech: 'es-MX', build: buildRoundScience,
+    docTitle: 'Práctica: Fases de la Luna',
+    title: '🌟 ¡A practicar! 🌟',
+    sub: 'Fases de la Luna',
+    intro: 'Cada vez habrá preguntas distintas. Al contestar verás si acertaste, y al final tendrás tu nota del 1 al 5.',
+    ui: {
+      start: '¡Empezar! 🚀', listen: 'Escuchar la pregunta', next: 'Siguiente ➡️', seeGrade: 'Ver mi nota 🏆',
+      counter: (n, t) => `Pregunta ${n} de ${t}`, right: '✅ ¡Muy bien!', wrong: '❌ Era: ',
+      gradeIs: 'Tu nota es', correct: (n, t) => `Respuestas correctas: ${n} de ${t}`,
+      msgs: ['¡Excelente! Eres una campeona 🏆', '¡Muy buen trabajo! 🎉', '¡Bien! Puedes mejorar un poquito más 💪', 'Vamos a repasar y a intentarlo otra vez 📚'],
+      review: 'Para repasar:', retry: 'Intentar de nuevo 🔄',
+    },
+  },
 ];

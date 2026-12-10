@@ -40,7 +40,7 @@ Runtimes, databases, platforms, and external services. The application's own ver
 | --- | --- | --- | --- | --- |
 | Gemini speech API (Interactions endpoint, `v1beta`) | Model and voice: constants at the top of `.scripts/generate-audio.mjs` | None: only that local script calls it, to pregenerate audio files; the page never does | `.scripts/generate-audio.mjs` | Not verified: `v1beta` is Google's preview channel |
 
-The script reads the Gemini API key only from the `GEMINI_API_KEY` environment variable; it never writes, prints, or commits it, and the page never receives it. The generated audio lands in the `audio/math` folder of `practica/`, and its index in `practica/audio-index.js`.
+The script reads the Gemini API key only from the `GEMINI_API_KEY` environment variable; it never writes, prints, or commits it, and the page never receives it. The generated audio lands in the `audio/math` and `audio/science` folders of `practica/`, and its single index in `practica/audio-index.js`.
 
 ## Dependencies
 
